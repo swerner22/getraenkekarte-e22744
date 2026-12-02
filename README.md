@@ -27,8 +27,32 @@ Kategorien ohne Bilder je Getränk (Weine, Spirituosen) erscheinen als Liste.
 
 ## Lokal ansehen
 
-Doppelklick auf `index.html`. Dafür wird kein Server benötigt.
+Doppelklick auf `index.html`. Dafür wird kein Server benötigt. Die Trinksprüche erscheinen allerdings nur in der Online-Version.
 
 ## Hinweis
 
 Die Seite ist mit `noindex` markiert, Suchmaschinen nehmen sie also nicht auf.
+
+## Trinksprüche
+
+Gäste sehen die Sprüche nur. Gespeichert sind sie in `trinksprueche.json`.
+
+### Auf der Website bearbeiten (nur für dich)
+
+1. Die Seite mit `#bearbeiten` am Ende aufrufen:
+   `https://swerner22.github.io/getraenkekarte-e22744/#bearbeiten`
+   Tipp: als Lesezeichen speichern.
+2. Beim ersten Mal deinen GitHub-Schlüssel eingeben (siehe unten). Er bleibt nur in diesem Browser gespeichert.
+3. Sprüche hinzufügen, bearbeiten oder löschen. Jede Änderung wird sofort auf GitHub gespeichert und ist für Gäste nach etwa einer Minute sichtbar.
+
+### GitHub-Schlüssel einmalig erstellen
+
+1. https://github.com/settings/personal-access-tokens/new öffnen
+2. **Token name:** z. B. `Trinksprüche`
+3. **Expiration:** frei wählbar (z. B. 1 Jahr)
+4. **Repository access:** *Only select repositories* → `getraenkekarte-e22744`
+5. **Permissions → Repository permissions → Contents:** *Read and write*
+6. **Generate token** klicken, den Schlüssel (`github_pat_…`) kopieren und auf der Website eingeben.
+
+Der Schlüssel darf ausschließlich die Dateien dieses einen Repositorys ändern.
+Gib ihn nicht weiter. Auf fremden Geräten nach dem Bearbeiten „Abmelden“ wählen.

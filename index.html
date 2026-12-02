@@ -90,8 +90,8 @@
       overflow: hidden; display: grid; grid-template-columns: 1fr;
     }
     @media (min-width: 720px) { .liste.mit-bild { grid-template-columns: 340px 1fr; } }
-    .liste > img { width: 100%; height: 100%; object-fit: cover; display: block; max-height: 380px; }
-    @media (min-width: 720px) { .liste > img { max-height: none; } }
+    .liste > img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    @media (min-width: 720px) { .liste > img { height: 100%; min-height: 380px; } }
     .liste ul { list-style: none; margin: 0; padding: 8px 20px; }
     .liste li { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .liste li:last-child { border-bottom: 0; }
@@ -117,6 +117,44 @@
       width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
       background: rgba(31,42,51,.8); color: #fff; font-size: 1.2rem; line-height: 1;
     }
+
+    /* Trinksprüche */
+    .sprueche { display: grid; gap: 12px; }
+    .spruch {
+      margin: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px 20px 16px 22px; border-left: 4px solid var(--accent);
+    }
+    .spruch blockquote { margin: 0; font: italic 1.15rem/1.45 Georgia, "Times New Roman", serif; }
+    .spruch blockquote::before { content: "„"; } .spruch blockquote::after { content: "“"; }
+    .spruch figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .leer { color: var(--muted); }
+    .spruch-aktionen { margin-top: 12px; display: flex; gap: 8px; }
+
+    /* Bearbeiten-Bereich (nur mit #bearbeiten) */
+    .admin {
+      background: #fffaf2; border: 2px dashed var(--accent); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .admin h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .admin label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 10px; }
+    .admin small { font-weight: 400; color: var(--muted); }
+    .admin textarea, .admin input {
+      display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit;
+      border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    }
+    .admin form#token-form { display: flex; gap: 8px; }
+    .admin form#token-form input { margin: 0; }
+    .admin-knoepfe { display: flex; gap: 8px; }
+    .admin button, .spruch-aktionen button {
+      font: 600 .9rem/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    }
+    .admin button.neutral, .spruch-aktionen button { background: #fff; color: var(--ink); border-color: var(--line); }
+    .spruch-aktionen button.gefahr { color: #a32d2d; border-color: #e8c4c4; }
+    .admin button.link { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; font-weight: 400; text-align: left; font-size: .85rem; line-height: 1.6; }
+    .admin-status { margin: 10px 0 0; font-size: .9rem; min-height: 1.2em; }
+    .admin-status.ok { color: #2d6a3e; } .admin-status.fehler { color: #a32d2d; }
+    .admin-fuss { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
 
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 32px; }
   </style>
@@ -187,6 +225,12 @@
         main.insertAdjacentHTML("beforeend", html);
       });
 
+      // Zusatzbereich: Trinksprüche (Inhalte lädt trinksprueche-app.js)
+      nav.insertAdjacentHTML("beforeend", `<li><a href="#trinksprueche">Trinksprüche</a></li>`);
+      main.insertAdjacentHTML("beforeend", `<section id="trinksprueche"><h2>Trinksprüche</h2>
+        <div id="sprueche-admin" class="admin" hidden></div>
+        <div id="sprueche" class="sprueche"><p class="leer">Lade Trinksprüche …</p></div></section>`);
+
       // Detail-Ansicht
       const dlg = $("#detail");
       const schritteHtml = (titel, schritte) =>
@@ -242,8 +286,15 @@
       const beobachter = new IntersectionObserver((eintraege) => {
         eintraege.forEach((en) => { if (en.isIntersecting) markieren(en.target.id); });
       }, { rootMargin: "-80px 0px -70% 0px" });
-      document.querySelectorAll("main section").forEach((s) => beobachter.observe(s));
+      const abschnitte = [...document.querySelectorAll("main section")];
+      abschnitte.forEach((s) => beobachter.observe(s));
+      // Ganz unten angekommen: letzten Abschnitt markieren (kann nicht nach oben scrollen)
+      window.addEventListener("scroll", () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+          markieren(abschnitte[abschnitte.length - 1].id);
+      }, { passive: true });
     })();
   </script>
+  <script src="trinksprueche-app.js"></script>
 </body>
 </html>
