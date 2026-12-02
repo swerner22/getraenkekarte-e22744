@@ -72,7 +72,7 @@
     }
     .kachel:hover, .kachel:focus-visible { transform: translateY(-2px); }
     .kachel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .kachel img { width: 100%; height: auto; aspect-ratio: 680 / 750; object-fit: cover; display: block; }
+    .kachel img { width: 100%; height: auto; aspect-ratio: 800 / 905; object-fit: cover; display: block; }
     .kachel .name {
       padding: 10px 12px 12px; font-weight: 650; font-size: .95rem; line-height: 1.3;
       display: flex; flex-direction: column; gap: 6px; flex: 1;
@@ -105,7 +105,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.35);
     }
     dialog::backdrop { background: rgba(20,26,31,.6); }
-    .detail img { width: 100%; display: block; max-height: 55dvh; object-fit: contain; background: #fff; }
+    .detail img { width: 100%; height: auto; display: block; max-height: 55dvh; object-fit: cover; }
     .detail .inhalt { padding: 18px 22px 24px; }
     .detail h3 { margin: 0 0 8px; font: 700 1.5rem/1.2 Georgia, serif; }
     .detail h4 { margin: 18px 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
@@ -169,7 +169,7 @@
           liste.forEach((g) => {
             const idx = register.push(g) - 1;
             html += `<button class="kachel" type="button" data-idx="${idx}">
-              <img src="img/${esc(g.bild)}" alt="${esc(g.name)}" loading="lazy" width="680" height="750">
+              <img src="img/${esc(g.bild)}" alt="${esc(g.name)}" loading="lazy" width="800" height="905">
               <span class="name">${esc(g.name)}${badges(g)}</span>
             </button>`;
           });
