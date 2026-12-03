@@ -22,6 +22,9 @@
   let bearbeiteIndex = null; // null = neuer Spruch
   let speichertGerade = false; // verhindert doppelte Klicks während des Speicherns
   let hervorheben = null;      // Index des zuletzt verschobenen Spruchs
+  let reihenfolgeOffen = false; // Pfeil-Verschiebungen, die noch nicht gespeichert sind
+  let reihenfolgeTimer = null;
+  const SAMMELZEIT = 1500;      // ms ohne weiteren Pfeil-Tipp, dann wird gespeichert
 
   const token = () => localStorage.getItem(SCHLUESSEL) || "";
   let modus = location.hash === "#bearbeiten"; // bleibt aktiv, auch wenn über das Menü navigiert wird
@@ -102,7 +105,7 @@
       sha = d.content.sha;
       sprueche = neueListe;
       anzeigen();
-      status("✅ Gespeichert. Für Gäste in ca. 1 Minute sichtbar.", "ok");
+      status("✅ Gespeichert. Für Gäste in ca. 1–2 Minuten sichtbar.", "ok");
       hinweis("✅ Gespeichert");
       return true;
     } catch (e) {
@@ -129,6 +132,25 @@
     t.textContent = text; t.className = "sichtbar" + (fehler ? " fehler" : "");
     clearTimeout(t._timer); t._timer = setTimeout(() => (t.className = ""), fehler ? 4000 : 1600);
   }
+
+  async function reihenfolgeSpeichern() {
+    clearTimeout(reihenfolgeTimer); reihenfolgeTimer = null;
+    if (!reihenfolgeOffen) return true;
+    reihenfolgeOffen = false;
+    const ok = await speichern(sprueche.slice(), "Reihenfolge der Trinksprüche geändert");
+    if (!ok) await ladenAusGitHub().catch(() => {}); // auf gespeicherten Stand zurücksetzen
+    return ok;
+  }
+
+  // Offene Verschiebungen speichern, bevor etwas anderes passiert
+  async function offenesSpeichern() {
+    if (reihenfolgeOffen) return reihenfolgeSpeichern();
+    return true;
+  }
+
+  window.addEventListener("beforeunload", (e) => {
+    if (reihenfolgeOffen || speichertGerade) { e.preventDefault(); e.returnValue = ""; }
+  });
 
   // ---------- Bearbeiten-Bereich ----------
   function status(text, art) {
@@ -185,6 +207,7 @@
 
     $("#admin-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!(await offenesSpeichern())) return;
       const eintrag = { text: $("#admin-text").value.trim(), von: $("#admin-von").value.trim() };
       if (!eintrag.text) return;
       const neu = sprueche.slice();
@@ -194,10 +217,12 @@
       if (await speichern(neu, msg)) formularLeeren();
     });
     $("#admin-abbrechen").addEventListener("click", () => { formularLeeren(); status(""); });
-    $("#admin-beenden").addEventListener("click", () => {
+    $("#admin-beenden").addEventListener("click", async () => {
+      if (!(await offenesSpeichern())) return;
       modus = false; history.replaceState(null, "", location.pathname); adminZeichnen();
     });
-    $("#admin-abmelden").addEventListener("click", () => {
+    $("#admin-abmelden").addEventListener("click", async () => {
+      if (!(await offenesSpeichern())) return;
       localStorage.removeItem(SCHLUESSEL); adminZeichnen(); ladenOeffentlich();
     });
     anzeigen();
@@ -210,16 +235,18 @@
     if (b.dataset.aktion === "hoch" || b.dataset.aktion === "runter") {
       const j = b.dataset.aktion === "hoch" ? i - 1 : i + 1;
       if (j < 0 || j >= sprueche.length) return;
-      const neu = sprueche.slice();
-      [neu[i], neu[j]] = [neu[j], neu[i]];
+      // sofort in der Liste verschieben, gespeichert wird gesammelt (eine Veröffentlichung statt vieler)
+      [sprueche[i], sprueche[j]] = [sprueche[j], sprueche[i]];
+      if (bearbeiteIndex === i) bearbeiteIndex = j; else if (bearbeiteIndex === j) bearbeiteIndex = i;
       hervorheben = j;
-      const ok = await speichern(neu, "Reihenfolge der Trinksprüche geändert");
-      if (ok && bearbeiteIndex !== null) {            // offenes Formular folgt dem verschobenen Spruch
-        if (bearbeiteIndex === i) bearbeiteIndex = j; else if (bearbeiteIndex === j) bearbeiteIndex = i;
-      }
-      // Knopf am neuen Platz wieder fokussieren, damit man direkt weiter verschieben kann
-      const neuerKnopf = liste.querySelector(`button[data-aktion="${b.dataset.aktion}"][data-i="${ok ? j : i}"]`);
+      anzeigen();
+      const neuerKnopf = liste.querySelector(`button[data-aktion="${b.dataset.aktion}"][data-i="${j}"]`);
       if (neuerKnopf && !neuerKnopf.disabled) neuerKnopf.focus({ preventScroll: true });
+      reihenfolgeOffen = true;
+      status("Reihenfolge geändert – wird gleich gespeichert …");
+      hinweis("↕ Wird gleich gespeichert …");
+      clearTimeout(reihenfolgeTimer);
+      reihenfolgeTimer = setTimeout(reihenfolgeSpeichern, SAMMELZEIT);
       return;
     }
     if (b.dataset.aktion === "bearbeiten") {
@@ -233,13 +260,14 @@
       $("#admin-text").focus({ preventScroll: true });
     } else if (b.dataset.aktion === "loeschen") {
       if (!confirm(`Diesen Spruch wirklich löschen?\n\n„${sprueche[i].text}“`)) return;
+      if (!(await offenesSpeichern())) return;
       const neu = sprueche.filter((_, k) => k !== i);
       if (await speichern(neu, "Trinkspruch gelöscht") && bearbeiteIndex !== null) formularLeeren();
     }
   });
 
   async function start() {
-    if (imBearbeitenModus() && token()) {
+    if (token()) { // Besitzer-Gerät: aktuellen Stand direkt von GitHub (die öffentliche Seite hinkt 1–2 Min. hinterher)
       try { await ladenAusGitHub(); } catch (e) { await ladenOeffentlich(); }
     } else {
       await ladenOeffentlich();
