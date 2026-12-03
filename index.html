@@ -100,12 +100,12 @@
 
     /* Detail-Ansicht */
     dialog {
-      border: 0; padding: 0; border-radius: 20px; width: min(560px, calc(100% - 24px));
+      border: 0; padding: 0; border-radius: 20px; width: min(480px, calc(100% - 24px));
       max-height: calc(100dvh - 24px); background: var(--card); color: var(--ink);
       box-shadow: 0 20px 60px rgba(0,0,0,.35);
     }
     dialog::backdrop { background: rgba(20,26,31,.6); }
-    .detail img { width: 100%; height: auto; display: block; max-height: 55dvh; object-fit: cover; }
+    .detail img { width: 100%; height: auto; aspect-ratio: 800 / 901; display: block; }
     .detail .inhalt { padding: 18px 22px 24px; }
     .detail h3 { margin: 0 0 8px; font: 700 1.5rem/1.2 Georgia, serif; }
     .detail h4 { margin: 18px 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
