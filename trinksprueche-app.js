@@ -1,7 +1,7 @@
 /*
  * Trinksprüche: Anzeige für alle Gäste, Bearbeiten nur für den Besitzer.
  *
- * Bearbeiten: Seite mit  #bearbeiten  am Ende der Adresse öffnen.
+ * Bearbeiten: trinksprueche.html mit  #bearbeiten  am Ende der Adresse öffnen.
  * Gespeichert wird direkt in der Datei trinksprueche.json im GitHub-Repository
  * (über einen persönlichen GitHub-Schlüssel, der nur im eigenen Browser liegt).
  */

@@ -6,8 +6,11 @@ Für Handys optimierte Getränkekarte, die Gäste per QR-Code aufrufen. Sie enth
 
 ```
 getraenkekarte/
-├── index.html      → Design und Darstellung (normalerweise nicht anfassen)
-├── getraenke.js    → ALLE INHALTE (hier wird gepflegt)
+├── index.html          → Getränkekarte (Darstellung, normalerweise nicht anfassen)
+├── trinksprueche.html  → Unterseite Trinksprüche
+├── style.css           → gemeinsames Design beider Seiten
+├── getraenke.js        → ALLE GETRÄNKE-INHALTE (hier wird gepflegt)
+├── trinksprueche.json  → Trinksprüche (über die Website pflegbar, siehe unten)
 └── img/            → Bilder (aus der PowerPoint-Karte übernommen)
 ```
 
@@ -35,13 +38,15 @@ Die Seite ist mit `noindex` markiert, Suchmaschinen nehmen sie also nicht auf.
 
 ## Trinksprüche
 
-Gäste sehen die Sprüche nur. Gespeichert sind sie in `trinksprueche.json`.
+Die Trinksprüche stehen auf einer eigenen Unterseite (`trinksprueche.html`),
+erreichbar über den Menüpunkt „Trinksprüche 🥂“. Gäste sehen die Sprüche nur.
+Gespeichert sind sie in `trinksprueche.json`.
 
 ### Auf der Website bearbeiten (nur für dich)
 
 1. Die Seite mit `#bearbeiten` am Ende aufrufen:
-   `https://swerner22.github.io/getraenkekarte-e22744/#bearbeiten`
-   Tipp: als Lesezeichen speichern.
+   `https://swerner22.github.io/getraenkekarte-e22744/trinksprueche.html#bearbeiten`
+   Tipp: als Lesezeichen speichern. (Alte Lesezeichen ohne `trinksprueche.html` werden automatisch umgeleitet.)
 2. Beim ersten Mal deinen GitHub-Schlüssel eingeben (siehe unten). Er bleibt nur in diesem Browser gespeichert.
 3. Sprüche hinzufügen, bearbeiten oder löschen. Jede Änderung wird sofort auf GitHub gespeichert und ist für Gäste nach etwa einer Minute sichtbar.
 
