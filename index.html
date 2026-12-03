@@ -72,7 +72,7 @@
     }
     .kachel:hover, .kachel:focus-visible { transform: translateY(-2px); }
     .kachel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .kachel img { width: 100%; height: auto; aspect-ratio: 800 / 905; object-fit: cover; display: block; }
+    .kachel img { width: 100%; height: auto; aspect-ratio: 800 / 901; object-fit: cover; display: block; }
     .kachel .name {
       padding: 10px 12px 12px; font-weight: 650; font-size: .95rem; line-height: 1.3;
       display: flex; flex-direction: column; gap: 6px; flex: 1;
@@ -90,7 +90,7 @@
       overflow: hidden; display: grid; grid-template-columns: 1fr;
     }
     @media (min-width: 720px) { .liste.mit-bild { grid-template-columns: 340px 1fr; } }
-    .liste > img { width: 100%; height: auto; aspect-ratio: 800 / 905; object-fit: cover; display: block; }
+    .liste > img { width: 100%; height: auto; aspect-ratio: 800 / 901; object-fit: cover; display: block; }
     @media (min-width: 720px) { .liste > img { align-self: start; } }
     .liste ul { list-style: none; margin: 0; padding: 8px 20px; }
     .liste li { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -207,14 +207,14 @@
           liste.forEach((g) => {
             const idx = register.push(g) - 1;
             html += `<button class="kachel" type="button" data-idx="${idx}">
-              <img src="img/${esc(g.bild)}" alt="${esc(g.name)}" loading="lazy" width="800" height="905">
+              <img src="img/${esc(g.bild)}" alt="${esc(g.name)}" loading="lazy" width="800" height="901">
               <span class="name">${esc(g.name)}${badges(g)}</span>
             </button>`;
           });
           html += `</div>`;
         } else {
           html += `<div class="liste${kat.bild ? " mit-bild" : ""}">`;
-          if (kat.bild) html += `<img src="img/${esc(kat.bild)}" alt="${esc(kat.name)}" loading="lazy" width="800" height="905">`;
+          if (kat.bild) html += `<img src="img/${esc(kat.bild)}" alt="${esc(kat.name)}" loading="lazy" width="800" height="901">`;
           html += `<ul>`;
           liste.forEach((g) => {
             html += `<li><strong>${esc(g.name)}</strong>${badges(g)}${g.info ? `<p>${esc(g.info)}</p>` : ""}</li>`;
