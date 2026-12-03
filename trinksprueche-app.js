@@ -20,6 +20,8 @@
   let sprueche = [];
   let sha = null;            // Version der Datei auf GitHub (nötig zum Speichern)
   let bearbeiteIndex = null; // null = neuer Spruch
+  let speichertGerade = false; // verhindert doppelte Klicks während des Speicherns
+  let hervorheben = null;      // Index des zuletzt verschobenen Spruchs
 
   const token = () => localStorage.getItem(SCHLUESSEL) || "";
   let modus = location.hash === "#bearbeiten"; // bleibt aktiv, auch wenn über das Menü navigiert wird
@@ -33,14 +35,23 @@
       return;
     }
     liste.innerHTML = sprueche.map((s, i) => `
-      <figure class="spruch">
+      <figure class="spruch" data-i="${i}">
         <blockquote>${esc(s.text).replace(/\n/g, "<br>")}</blockquote>
         ${s.von ? `<figcaption>– ${esc(s.von)}</figcaption>` : ""}
         ${edit ? `<div class="spruch-aktionen">
             <button type="button" data-aktion="bearbeiten" data-i="${i}">Bearbeiten</button>
             <button type="button" data-aktion="loeschen" data-i="${i}" class="gefahr">Löschen</button>
+            <span class="reihenfolge">
+              <button type="button" data-aktion="hoch" data-i="${i}" class="pfeil" aria-label="Nach oben"${i === 0 ? " disabled" : ""}>▲</button>
+              <button type="button" data-aktion="runter" data-i="${i}" class="pfeil" aria-label="Nach unten"${i === sprueche.length - 1 ? " disabled" : ""}>▼</button>
+            </span>
           </div>` : ""}
       </figure>`).join("");
+    if (hervorheben !== null) {
+      const el = liste.children[hervorheben];
+      if (el) { el.classList.add("bewegt"); setTimeout(() => el.classList.remove("bewegt"), 900); }
+      hervorheben = null;
+    }
   }
 
   async function ladenOeffentlich() {
@@ -77,6 +88,8 @@
   }
 
   async function speichern(neueListe, nachricht) {
+    speichertGerade = true;
+    liste.classList.add("speichert");
     status("Speichere …");
     const body = {
       message: nachricht,
@@ -90,6 +103,7 @@
       sprueche = neueListe;
       anzeigen();
       status("✅ Gespeichert. Für Gäste in ca. 1 Minute sichtbar.", "ok");
+      hinweis("✅ Gespeichert");
       return true;
     } catch (e) {
       if (e.status === 409 || e.status === 422) {
@@ -100,8 +114,20 @@
       } else {
         status("Speichern fehlgeschlagen (" + (e.status || e.message) + ").", "fehler");
       }
+      hinweis("⚠️ Nicht gespeichert", true);
       return false;
+    } finally {
+      speichertGerade = false;
+      liste.classList.remove("speichert");
     }
+  }
+
+  // kurze Einblendung unten am Bildschirm (sichtbar, auch wenn man weiter unten in der Liste ist)
+  function hinweis(text, fehler) {
+    let t = document.getElementById("hinweis");
+    if (!t) { t = document.createElement("div"); t.id = "hinweis"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = text; t.className = "sichtbar" + (fehler ? " fehler" : "");
+    clearTimeout(t._timer); t._timer = setTimeout(() => (t.className = ""), fehler ? 4000 : 1600);
   }
 
   // ---------- Bearbeiten-Bereich ----------
@@ -179,8 +205,23 @@
 
   liste.addEventListener("click", async (e) => {
     const b = e.target.closest("button[data-aktion]");
-    if (!b) return;
+    if (!b || speichertGerade) return;
     const i = +b.dataset.i;
+    if (b.dataset.aktion === "hoch" || b.dataset.aktion === "runter") {
+      const j = b.dataset.aktion === "hoch" ? i - 1 : i + 1;
+      if (j < 0 || j >= sprueche.length) return;
+      const neu = sprueche.slice();
+      [neu[i], neu[j]] = [neu[j], neu[i]];
+      hervorheben = j;
+      const ok = await speichern(neu, "Reihenfolge der Trinksprüche geändert");
+      if (ok && bearbeiteIndex !== null) {            // offenes Formular folgt dem verschobenen Spruch
+        if (bearbeiteIndex === i) bearbeiteIndex = j; else if (bearbeiteIndex === j) bearbeiteIndex = i;
+      }
+      // Knopf am neuen Platz wieder fokussieren, damit man direkt weiter verschieben kann
+      const neuerKnopf = liste.querySelector(`button[data-aktion="${b.dataset.aktion}"][data-i="${ok ? j : i}"]`);
+      if (neuerKnopf && !neuerKnopf.disabled) neuerKnopf.focus({ preventScroll: true });
+      return;
+    }
     if (b.dataset.aktion === "bearbeiten") {
       bearbeiteIndex = i;
       $("#admin-text").value = sprueche[i].text;

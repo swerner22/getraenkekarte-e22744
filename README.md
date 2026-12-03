@@ -48,7 +48,7 @@ Gespeichert sind sie in `trinksprueche.json`.
    `https://swerner22.github.io/getraenkekarte-e22744/trinksprueche.html#bearbeiten`
    Tipp: als Lesezeichen speichern. (Alte Lesezeichen ohne `trinksprueche.html` werden automatisch umgeleitet.)
 2. Beim ersten Mal deinen GitHub-Schlüssel eingeben (siehe unten). Er bleibt nur in diesem Browser gespeichert.
-3. Sprüche hinzufügen, bearbeiten oder löschen. Jede Änderung wird sofort auf GitHub gespeichert und ist für Gäste nach etwa einer Minute sichtbar.
+3. Sprüche hinzufügen, bearbeiten, löschen oder mit ▲ ▼ in der Reihenfolge verschieben. Jede Änderung wird sofort auf GitHub gespeichert und ist für Gäste nach etwa einer Minute sichtbar.
 
 ### GitHub-Schlüssel einmalig erstellen
 

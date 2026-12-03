@@ -154,3 +154,19 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 
 footer .zurueck { display: inline-block; margin-bottom: 10px; color: var(--ink); font-weight: 600; text-decoration: none; }
 footer .zurueck:hover { text-decoration: underline; }
 #trinksprueche { padding-top: 20px; }
+
+/* Reihenfolge ändern (Bearbeiten-Modus) */
+.spruch-aktionen { flex-wrap: wrap; align-items: center; }
+.spruch-aktionen .reihenfolge { margin-left: auto; display: flex; gap: 6px; }
+.spruch-aktionen button.pfeil { min-width: 44px; padding: 10px 0; font-size: .85rem; }
+.spruch-aktionen button:disabled { opacity: .3; cursor: default; }
+.sprueche.speichert { opacity: .6; pointer-events: none; transition: opacity .15s; }
+.spruch.bewegt { animation: bewegt .9s ease; }
+@keyframes bewegt { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: var(--shadow); } }
+#hinweis {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+}
+#hinweis.sichtbar { opacity: 1; transform: translate(-50%, 0); }
+#hinweis.fehler { background: #a32d2d; }
