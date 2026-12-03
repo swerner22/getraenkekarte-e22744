@@ -90,8 +90,8 @@
       overflow: hidden; display: grid; grid-template-columns: 1fr;
     }
     @media (min-width: 720px) { .liste.mit-bild { grid-template-columns: 340px 1fr; } }
-    .liste > img { width: 100%; height: 380px; object-fit: cover; display: block; }
-    @media (min-width: 720px) { .liste > img { height: 100%; min-height: 380px; } }
+    .liste > img { width: 100%; height: auto; aspect-ratio: 800 / 905; object-fit: cover; display: block; }
+    @media (min-width: 720px) { .liste > img { align-self: start; } }
     .liste ul { list-style: none; margin: 0; padding: 8px 20px; }
     .liste li { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .liste li:last-child { border-bottom: 0; }
@@ -214,7 +214,7 @@
           html += `</div>`;
         } else {
           html += `<div class="liste${kat.bild ? " mit-bild" : ""}">`;
-          if (kat.bild) html += `<img src="img/${esc(kat.bild)}" alt="${esc(kat.name)}" loading="lazy">`;
+          if (kat.bild) html += `<img src="img/${esc(kat.bild)}" alt="${esc(kat.name)}" loading="lazy" width="800" height="905">`;
           html += `<ul>`;
           liste.forEach((g) => {
             html += `<li><strong>${esc(g.name)}</strong>${badges(g)}${g.info ? `<p>${esc(g.info)}</p>` : ""}</li>`;
