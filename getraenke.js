@@ -55,6 +55,15 @@ window.KARTE = {
             "Glas mit Coca-Cola auffüllen",
             "Mit der anderen ½ Limettenscheibe den Glasrand garnieren"
           ]
+        },
+        {
+          name: "Mangaroca „Batida Passion“",
+          bild: "batida-passion.jpg",
+          zutaten: ["Mangaroca Batida de Côco (6 cl)", "Maracujasaft (6 cl)", "Eiswürfel", "Minzblätter"],
+          schritte: [
+            "Mangaroca Batida de Côco und Maracujasaft in ein Glas mit Eiswürfeln geben",
+            "Mit frischer Minze dekorieren und den Sommer genießen"
+          ]
         }
       ]
     },
