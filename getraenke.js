@@ -61,7 +61,7 @@ window.KARTE = {
           bild: "virgin-mojito.jpg",
           varianten: [
             {
-              titel: "Variante 1",
+              titel: "Zubereitung Variante 1",
               schritte: [
                 "2 TL weißen Rohrzucker mit frischem Limettensaft im Glas vermischen",
                 "Minzblätter in dem Zucker-Limettensaft-Gemisch zerstoßen",
@@ -70,7 +70,7 @@ window.KARTE = {
               ]
             },
             {
-              titel: "Variante 2",
+              titel: "Zubereitung Variante 2",
               schritte: [
                 "Glas mit Eiswürfeln füllen",
                 "5 cl Havana Club hinzufügen",
