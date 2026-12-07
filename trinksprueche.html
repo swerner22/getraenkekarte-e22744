@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-v="202612071828">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1f2a33">
   <title>Trinksprüche</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=202612071828">
 </head>
 <body>
   <header>
@@ -26,7 +26,10 @@
 
   <footer><a href="index.html" class="zurueck">← Zur Getränkekarte</a><br>Zum Wohl! 🥂</footer>
 
-  <script src="getraenke.js"></script>
+  <script>
+    // Inhalte bei jedem Aufruf frisch laden (der Browser darf Dateien sonst bis zu 10 Min. zwischenspeichern)
+    document.write('<script src="getraenke.js?t=' + Date.now() + '"><\/script>');
+  </script>
   <script>
     // Menü wie auf der Hauptseite: Kategorien führen zurück zur Getränkekarte
     (function () {
@@ -41,6 +44,6 @@
       nav.scrollLeft = Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2);
     })();
   </script>
-  <script src="trinksprueche-app.js"></script>
+  <script src="trinksprueche-app.js?v=202612071828"></script>
 </body>
 </html>

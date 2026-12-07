@@ -28,6 +28,16 @@ Die Kategorien Bier, Longdrinks und Cocktails erscheinen als Bildkacheln.
 Wer auf eine Kachel tippt, sieht Rezept und Zubereitung.
 Kategorien ohne Bilder je Getränk (Weine, Spirituosen) erscheinen als Liste.
 
+## Zwischenspeicher (Cache)
+
+Browser dürfen die Dateien dieser Seite bis zu 10 Minuten zwischenspeichern.
+Damit Änderungen trotzdem sofort ankommen:
+
+- `getraenke.js` und `trinksprueche.json` werden bei jedem Aufruf frisch geladen.
+- Design, Programmcode und Bilder hängen eine Versionsnummer an
+  (`data-v` im `<html>`-Element von `index.html` und `trinksprueche.html`).
+  **Nach dem Austausch von Bildern oder Design-Änderungen diese Nummer in beiden Dateien erhöhen.**
+
 ## Lokal ansehen
 
 Doppelklick auf `index.html`. Dafür wird kein Server benötigt. Die Trinksprüche erscheinen allerdings nur in der Online-Version.
