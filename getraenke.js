@@ -57,22 +57,6 @@ window.KARTE = {
           ]
         },
         {
-          name: "Mangaroca „Batida Passion“",
-          bild: "batida-passion.jpg",
-          zutaten: ["Mangaroca Batida de Côco (6 cl)", "Maracujasaft (6 cl)", "Eiswürfel", "Minzblätter"],
-          schritte: [
-            "Mangaroca Batida de Côco und Maracujasaft in ein Glas mit Eiswürfeln geben",
-            "Mit frischer Minze dekorieren und den Sommer genießen"
-          ]
-        }
-      ]
-    },
-
-    {
-      id: "cocktails",
-      name: "Cocktails",
-      getraenke: [
-        {
           name: "Havana Club „Virgin Mojito“",
           bild: "virgin-mojito.jpg",
           varianten: [
@@ -126,7 +110,14 @@ window.KARTE = {
             "Mit einem Spritzer Sodawasser (3 cl) auffüllen",
             "Mit einem Orangenschnitz garnieren"
           ]
-        },
+        }
+      ]
+    },
+
+    {
+      id: "cocktails",
+      name: "Cocktails",
+      getraenke: [
         {
           name: "Frozen Daiquiri",
           bild: "frozen-daiquiri.jpg",
@@ -167,6 +158,15 @@ window.KARTE = {
             "Den Inhalt aus dem Shaker durch ein Barsieb eingießen",
             "Mit (frisch gepresstem) Orangensaft (8 cl) auffüllen",
             "Mit Orangenscheibe, Minze und Cocktailkirsche garnieren"
+          ]
+        },
+        {
+          name: "Mangaroca „Batida Passion“",
+          bild: "batida-passion.jpg",
+          zutaten: ["Mangaroca Batida de Côco (6 cl)", "Maracujasaft (6 cl)", "Eiswürfel", "Minzblätter"],
+          schritte: [
+            "Mangaroca Batida de Côco und Maracujasaft in ein Glas mit Eiswürfeln geben",
+            "Mit frischer Minze dekorieren und den Sommer genießen"
           ]
         }
       ]
