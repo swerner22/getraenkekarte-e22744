@@ -37,6 +37,8 @@ Damit Änderungen trotzdem sofort ankommen:
 - Design, Programmcode und Bilder hängen eine Versionsnummer an
   (`data-v` im `<html>`-Element von `index.html` und `trinksprueche.html`).
   **Nach dem Austausch von Bildern oder Design-Änderungen diese Nummer in beiden Dateien erhöhen.**
+  Befehl (ersetzt nur die Zahlen, nicht den Platzhalter `${V}` im Programmcode):
+  `V=$(date -u +%Y%m%d%H%M); sed -i "s|data-v=\"[0-9]\{6,\}\"|data-v=\"$V\"|; s|?v=[0-9]\{6,\}|?v=$V|g" index.html trinksprueche.html`
 
 ## Lokal ansehen
 
