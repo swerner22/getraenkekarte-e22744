@@ -26,6 +26,12 @@ window.KARTE = {
         { name: "Krombacher Pils", bild: "krombacher-pils.jpg" },
         { name: "Benediktiner Weißbier", bild: "benediktiner-weissbier.jpg" },
         { name: "Erdinger alkoholfrei", bild: "erdinger-alkoholfrei.jpg", tags: ["alkoholfrei"] },
+        {
+          name: "Gösser Naturradler 0,0 %",
+          bild: "goesser-naturradler.jpg",
+          tags: ["alkoholfrei"],
+          info: "Spritzige Zitronennoten treffen auf den charakteristischen Geschmack von Gösser und sorgen für eine harmonische Balance aus Frische und Biergenuss. Mit 0,0 % Alkohol passt Gösser NaturRadler 0,0 % zu jeder Gelegenheit, bei der bewusster Genuss im Mittelpunkt steht."
+        },
         { name: "Bolten Alt", bild: "bolten-alt.jpg" }
       ]
     },
