@@ -21,7 +21,7 @@ window.KARTE = {
   kategorien: [
     {
       id: "bier",
-      name: "Bier",
+      name: "Biere",
       getraenke: [
         {
           name: "Krombacher Pils",
@@ -48,7 +48,7 @@ window.KARTE = {
           name: "Gösser Naturradler 0,0%",
           bild: "goesser-naturradler.jpg",
           tags: ["alkoholfrei"],
-          info: "Spritzige Zitronennoten treffen auf den charakteristischen Geschmack von Gösser und sorgen für eine harmonische Balance aus Frische und Biergenuss. Mit 0,0% Alkohol passt Gösser NaturRadler 0,0% zu jeder Gelegenheit, bei der bewusster Genuss im Mittelpunkt steht."
+          info: "Spritzige Zitronennoten treffen auf den charakteristischen Geschmack von Gösser und sorgen für eine harmonische Balance aus Frische und Biergenuss. Mit 0,0% Alkohol passt Gösser Naturradler 0,0% zu jeder Gelegenheit, bei der bewusster Genuss im Mittelpunkt steht."
         }
       ]
     },
