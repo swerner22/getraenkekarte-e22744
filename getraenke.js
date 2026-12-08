@@ -23,10 +23,27 @@ window.KARTE = {
       id: "bier",
       name: "Bier",
       getraenke: [
-        { name: "Krombacher Pils", bild: "krombacher-pils.jpg" },
-        { name: "Benediktiner Weißbier", bild: "benediktiner-weissbier.jpg" },
-        { name: "Bolten Alt", bild: "bolten-alt.jpg" },
-        { name: "Erdinger alkoholfrei", bild: "erdinger-alkoholfrei.jpg", tags: ["alkoholfrei"] },
+        {
+          name: "Krombacher Pils",
+          bild: "krombacher-pils.jpg",
+          info: "Die 100% natürlichen Zutaten und das berühmte Felsquellwasser machen Krombacher Pils zu einem natürlich-frischen Pils Genuss - feinherb und voll im Geschmack."
+        },
+        {
+          name: "Benediktiner Weißbier",
+          bild: "benediktiner-weissbier.jpg",
+          info: "Mit größtem Respekt vor der Natur gebraut, überzeugt es mit besten Zutaten und einem vollmundigen Geschmack. Die fruchtigen Akzente und die gleichmäßige Hefetrübung machen es zu einem himmlischen Genuss. Ein Weissbier, das man am besten so genießt, wie es gebraut wurde: mit Zeit für das Gute."
+        },
+        {
+          name: "Bolten Alt",
+          bild: "bolten-alt.jpg",
+          info: "Das Malz, das milde Brauwasser und eine besondere Komposition aus zwei Hopfensorten sorgen für einen vollen, aromatischen Altbiergeschmack mit fein-süffiger Hopfennote, leicht milder und subtiler Süße – ohne jedoch herb zu schmecken. Insgesamt ein ungewöhnlich aromenreicher Charakter."
+        },
+        {
+          name: "Erdinger alkoholfrei",
+          bild: "erdinger-alkoholfrei.jpg",
+          tags: ["alkoholfrei"],
+          info: "Würzige Malznoten harmonieren hervorragend mit karamellig-süßlichen Nuancen. Ergänzt wird das Genusserlebnis durch die anregende Bittere des Aromahopfens und einen Hauch leichter, fruchtiger Säure. Ob als Belohnung, wenn’s anstrengend war, oder aus purer Lust auf vollmundige Erfrischung."
+        },
         {
           name: "Gösser Naturradler 0,0 %",
           bild: "goesser-naturradler.jpg",
