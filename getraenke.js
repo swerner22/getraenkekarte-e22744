@@ -31,7 +31,7 @@ window.KARTE = {
         {
           name: "Benediktiner Weißbier",
           bild: "benediktiner-weissbier.jpg",
-          info: "Mit größtem Respekt vor der Natur gebraut, überzeugt es mit besten Zutaten und einem vollmundigen Geschmack. Die fruchtigen Akzente und die gleichmäßige Hefetrübung machen es zu einem himmlischen Genuss. Ein Weissbier, das man am besten so genießt, wie es gebraut wurde: mit Zeit für das Gute."
+          info: "Mit größtem Respekt vor der Natur gebraut, überzeugt es mit besten Zutaten und einem vollmundigen Geschmack. Die fruchtigen Akzente und die gleichmäßige Hefetrübung machen es zu einem himmlischen Genuss. Ein Weißbier, das man am besten so genießt, wie es gebraut wurde: mit Zeit für das Gute."
         },
         {
           name: "Bolten Alt",
