@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-v="202612071828">
+<html lang="de" data-v="202612081001">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1f2a33">
   <title>Getränkekarte</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍹</text></svg>">
-  <link rel="stylesheet" href="style.css?v=202612071828">
+  <link rel="stylesheet" href="style.css?v=202612081001">
   <script>
     // Alte Links auf die Trinksprüche-Unterseite umleiten
     if (location.hash === "#bearbeiten" || location.hash === "#trinksprueche")
@@ -66,14 +66,14 @@
           liste.forEach((g) => {
             const idx = register.push(g) - 1;
             html += `<button class="kachel" type="button" data-idx="${idx}">
-              <img src="img/${esc(g.bild)}?v=${V}" alt="${esc(g.name)}" loading="lazy" width="800" height="901">
+              <img src="img/${esc(g.bild)}?v=202612081001${V}" alt="${esc(g.name)}" loading="lazy" width="800" height="901">
               <span class="name">${esc(g.name)}${badges(g)}</span>
             </button>`;
           });
           html += `</div>`;
         } else {
           html += `<div class="liste${kat.bild ? " mit-bild" : ""}">`;
-          if (kat.bild) html += `<img src="img/${esc(kat.bild)}?v=${V}" alt="${esc(kat.name)}" loading="lazy" width="800" height="901">`;
+          if (kat.bild) html += `<img src="img/${esc(kat.bild)}?v=202612081001${V}" alt="${esc(kat.name)}" loading="lazy" width="800" height="901">`;
           html += `<ul>`;
           liste.forEach((g) => {
             html += `<li><strong>${esc(g.name)}</strong>${badges(g)}${g.info ? `<p>${esc(g.info)}</p>` : ""}</li>`;
@@ -93,7 +93,7 @@
         schritte && schritte.length ? `<h4>${esc(titel)}</h4><ol>${schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
 
       function oeffnen(g) {
-        let h = g.bild ? `<img src="img/${esc(g.bild)}?v=${V}" alt="${esc(g.name)}">` : "";
+        let h = g.bild ? `<img src="img/${esc(g.bild)}?v=202612081001${V}" alt="${esc(g.name)}">` : "";
         h += `<div class="inhalt"><h3>${esc(g.name)}</h3>${badges(g)}`;
         if (g.info) h += `<p>${esc(g.info)}</p>`;
         if (g.zutaten) h += `<h4>Zutaten</h4><ul>${g.zutaten.map((z) => `<li>${esc(z)}</li>`).join("")}</ul>`;
