@@ -39,6 +39,11 @@ window.KARTE = {
           info: "Das Malz, das milde Brauwasser und eine besondere Komposition aus zwei Hopfensorten sorgen für einen vollen, aromatischen Altbiergeschmack mit fein-süffiger Hopfennote, leicht milder und subtiler Süße – ohne jedoch herb zu schmecken. Insgesamt ein ungewöhnlich aromenreicher Charakter."
         },
         {
+          name: "Duckstein",
+          bild: "duckstein.jpg",
+          info: "Das Duckstein Original ist eine obergärige Bierspezialität. Den weich karamelligen Geschmack bekommt es durch ein spezielles Kristallmalz. Die leichte Bitternote und die fruchtigen Aromen verdankt es dem Hallertauer-Hopfen und der besonderen, obergärigen Hefe. Traditionell auf Buchenholz gereift."
+        },
+        {
           name: "Erdinger alkoholfrei",
           bild: "erdinger-alkoholfrei.jpg",
           tags: ["alkoholfrei"],
